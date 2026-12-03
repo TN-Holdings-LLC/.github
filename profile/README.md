@@ -1,10 +1,10 @@
 # TN Holdings LLC
 
-**Quantum compilation by formula, and a self-checking layer that runs users' circuits on IBM devices without the
-calibration map.**
+**Quantum compilation by formula, a self-checking layer that runs users' circuits on IBM devices without the
+calibration map, and the checks themselves as a library for circuits compiled by anyone.**
 
-We build in the open and test everything the same way: predictions are locked in git before a run, losses are
-published next to wins, and every result is given twice, as the benchmark custom would quote it and as someone
+We build in the open and test everything the same way: predictions are locked in git before a run, results that
+went against us are published next to the others, and every result is given twice, as the benchmark custom would quote it and as someone
 running it on a device would see it.
 
 ## Projects
@@ -13,6 +13,14 @@ running it on a device would see it.
   formula, with no search: chains, rings and lattices that embed in the device, and the device's native fractional
   gates. Every other circuit is refused with a reason. `compile_template()` builds once and rebinds angles in about
   a millisecond, for training loops.
+- **[psf-verify](https://github.com/TN-Holdings-LLC/psf-verify)**, how far you can trust your own job's result: checks
+  made of your own compiled circuit (a floor, a |0> mirror, a Clifford twin, in-circuit rulers) are added to the same
+  job and read back from the raw counts, beside your result. It reports and never corrects, reads no calibration
+  number and places nothing, so it works on circuits compiled by any compiler. AGPL-3.0.
+  *Release 0.1.0 (2026-12-02); DOI [10.5281/zenodo.24746207](https://doi.org/10.5281/zenodo.24746207).*
+  Proof of concept: [how a POC works](https://github.com/TN-Holdings-LLC/psf-verify/tree/main/POC)
+  or [send a POC result](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_result.yml), which is
+  recounted automatically.
 - **[psf-os](https://github.com/TN-Holdings-LLC/psf-os)**, a self-checking layer between a user's circuit and an IBM
   heavy-hex device: it places the circuit by formula, adds checks made of the user's own circuit to the same job
   (floor, mirror, ring sentinel), keeps a list of what it found dead, and returns an answer card. It reads the
@@ -22,7 +30,8 @@ running it on a device would see it.
   during a mid-circuit read is parked in |0> by default (on the device, two nights: +0.03 to +0.04 against the same
   circuit unparked in the same job). Since 0.3.1, a waiting qubit that is more likely in |1> than in |0>, entangled
   ones included, is parked too (on a third device: +0.097 and +0.025 on two RUS chains against 0.3.0 in one job).
-  *Release 0.3.1 (2026-11-22); DOI [10.5281/zenodo.24438701](https://doi.org/10.5281/zenodo.24438701) (all releases:
+  Since 0.4, its checks come from psf-verify (the old names are kept and call it).
+  *Release 0.4.0 (2026-12-02); DOI [10.5281/zenodo.24746814](https://doi.org/10.5281/zenodo.24746814) (all releases:
   [10.5281/zenodo.24211404](https://doi.org/10.5281/zenodo.24211404)).*
 - **[psf-os-lab-notebook](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook)**, the declared device tests behind
   the papers: each declared before its calibration was fetched, answers sealed until the verdicts, raw counts
@@ -44,17 +53,17 @@ device noise model (FakeFez); nothing here ran on a device.**
 
 Full records: [psf-os-lab-notebook `results/`](https://github.com/TN-Holdings-LLC/psf-os-lab-notebook/tree/main/results).
 
-## Compilation: where PSF-Zero wins, and where it does not (real IBM devices)
+## Compilation on real IBM devices: the numbers, including where PSF-Zero comes out lower
 
 | | result |
 | :--- | :--- |
-| Ising chains built by formula | PSF-Zero's side won 19 of 23 pairs on three devices, fidelity ratio 1.21 (geometric mean; worst 0.94) |
+| Ising chains built by formula | PSF-Zero's side higher in 19 of 23 pairs on three devices, fidelity ratio 1.21 (geometric mean; worst 0.94) |
 | Time-aware gate order | fidelity 1.17-1.51 x higher, 8 of 8, in two pre-registered tests on two devices |
-| QAOA and Barabasi-Albert graphs (placement decides) | **lost**: 9 of 25 pairs, ratio 0.78; this family is left to others, with our losing data published |
+| QAOA and Barabasi-Albert graphs (placement decides) | **lower**: higher in only 9 of 25 pairs, ratio 0.78; this family is left to others, with our data published |
 | General circuits (880 Benchpress tests) | about level with Qiskit level 2 in two-qubit gates (1.046 x), and slower |
 | Two-qubit synthesis, `compile()` (release 2026-10-14.1) | 2.5-5 x faster than Qiskit level 3 on two-qubit-block circuits; on 10 jobs on two IBM devices, the same fidelity with 14-16 x shorter compile time |
 
-Details, conditions and every losing case: [psf-zero README](https://github.com/TN-Holdings-LLC/psf-zero) and its
+Details, conditions and every case where it came out lower: [psf-zero README](https://github.com/TN-Holdings-LLC/psf-zero) and its
 `docs/findings/`.
 
 ## Papers
@@ -71,7 +80,13 @@ All preprints on Zenodo; records, declarations and raw counts in [psf-os-lab-not
 8. **Readable Quantum Dynamics Without Error Mitigation: Dual-Unitary Chains up to 91 Qubits and 3D Lattice Tests on IBM Heron Devices** (v1.0, 2026-11-11): [10.5281/zenodo.24136512](https://doi.org/10.5281/zenodo.24136512)
 9. **What Makes Raw Quantum Dynamics Readable? The Share of Signal Kept, Across 179 Results on IBM Heron** (v1, 2026-11-16): [10.5281/zenodo.24278888](https://doi.org/10.5281/zenodo.24278888)
 10. **Decisions No Correction of the Uncontrolled Circuit Can Reach: Real-Time Control on IBM Heron, Declared Before the Data** (v1, 2026-11-19): [10.5281/zenodo.24367001](https://doi.org/10.5281/zenodo.24367001)
+11. **Where a Qubit Waits: Rules for Real-Time Control from Declared Device Tests on IBM Heron** (v1, 2026-11-24): [10.5281/zenodo.24496368](https://doi.org/10.5281/zenodo.24496368)
+12. **Rulers Inside the Circuit: What Raw Quantum Dynamics Carries, and What It Leaves, on IBM Heron** (v1, 2026-12-02): [10.5281/zenodo.24746946](https://doi.org/10.5281/zenodo.24746946)
+
+Synthesis: **What a User-Side Layer Can Know Without the Calibration Map: Declared Tests on IBM Heron Devices, 2026** (v1, 2026-11-29): [10.5281/zenodo.24641066](https://doi.org/10.5281/zenodo.24641066)
 
 ## Contact
 
-contact　　love.os.architect@proton.me
+- Questions, POC requests and POC results: the issue forms of
+  [psf-verify](https://github.com/TN-Holdings-LLC/psf-verify/issues/new/choose) (issues are public).
+- Confidential matters (a non-disclosure agreement, a commercial licence, a contract): love.os.architect@proton.me
