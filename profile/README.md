@@ -18,7 +18,7 @@ running it on a device would see it.
   job and read back from the raw counts, beside your result. It reports and never corrects, reads no calibration
   number and places nothing, so it works on circuits compiled by any compiler. AGPL-3.0.
   *Release 0.1.0 (2026-12-02); DOI [10.5281/zenodo.24746207](https://doi.org/10.5281/zenodo.24746207).*
-  Proof of concept: [how a POC works](https://github.com/TN-Holdings-LLC/psf-verify/tree/main/POC)
+  Proof of concept: [ask for a POC](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_request.yml)
   or [send a POC result](https://github.com/TN-Holdings-LLC/psf-verify/issues/new?template=poc_result.yml), which is
   recounted automatically.
 - **[psf-os](https://github.com/TN-Holdings-LLC/psf-os)**, a self-checking layer between a user's circuit and an IBM
