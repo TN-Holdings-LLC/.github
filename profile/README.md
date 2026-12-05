@@ -7,6 +7,12 @@ We build in the open and test everything the same way: predictions are locked in
 went against us are published next to the others, and every result is given twice, as the benchmark custom would quote it and as someone
 running it on a device would see it.
 
+**Why this exists.** TN Holdings' founder spent nearly twenty years as a private banker, where the executed record
+and the model's estimate are kept apart and both are shown. psf-os and psf-verify take that habit to quantum devices:
+they report what the raw counts carry, beside the result, and leave estimates of the noiseless value to the methods
+built for that, such as error mitigation. Where a part of the device is degraded, they find it and work around it
+rather than correcting for it afterwards.
+
 ## Projects
 
 - **[PSF-Zero](https://github.com/TN-Holdings-LLC/psf-zero)**, a Qiskit-compatible compiler that builds circuits by
